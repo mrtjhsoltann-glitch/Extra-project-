@@ -1,0 +1,16 @@
+name: Build IPA
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q "*.zip" -d src
+          s=$(find src -name build_unsigned.sh -not -path '*__MACOSX*' | head -1)
+          cd "$(dirname "$s")"
+          bash build_unsigned.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: src/**/*.ipa
