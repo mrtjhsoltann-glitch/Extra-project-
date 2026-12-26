@@ -1,0 +1,11 @@
+workflows:
+  ipa:
+    instance_type: mac_mini_m2
+    scripts:
+      - |
+        unzip -q "*.zip" -d src
+        s=$(find src -name build_unsigned.sh -not -path '*__MACOSX*' | head -1)
+        cd "$(dirname "$s")"
+        bash build_unsigned.sh
+    artifacts:
+      - src/**/*.ipa
